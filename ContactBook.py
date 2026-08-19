@@ -44,14 +44,15 @@ class ContactBook:
 
     def edit_contact(self):
         EdName=input("enter the name you wanna change the number: ")
-        if EdName.isdigit() == False:
-            print("Invalid phone number!")
-        elif EdName in self.contacts:
+        if EdName in self.contacts:
             print(f"the number of {EdName} is {self.contacts[EdName]} right now.")
             EdNumber=input("enter the new number: ")
-            self.contacts[EdName]=EdNumber
-            print("changed")
-            self.save()
+            if EdNumber.isdigit() == False:
+                print("Invalid phone number!")
+            else:
+                self.contacts[EdName]=EdNumber
+                print("changed")
+                self.save()
 
         else:
             print("the contact doesn't exist.")
